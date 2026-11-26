@@ -457,8 +457,8 @@ Edit `backend/src/ai.py`: `simplified_system_prompt` controls selection criteria
 
 ## Observability
 
-Errors and analytics go to PostHog (project "ContentSuite", EU, id `YOUR_PROJECT_ID`); logs go to
-Axiom (dataset `contentsuite-prod`). Everything is off unless tokens are set. Details in
+Errors and analytics can go to a deployment-configured PostHog project; logs can go
+to a deployment-configured Axiom dataset. Everything is off unless tokens are set. Details in
 `docs/observability.md`.
 
 - **Backend/worker:** `src/observability.py` sends every log record with a traceback to
@@ -474,14 +474,12 @@ Axiom (dataset `contentsuite-prod`). Everything is off unless tokens are set. De
 
 ## iOS App
 
-A native iOS app ships on the App Store
-(https://apps.apple.com/us/app/contentsuite/idYOUR_APP_STORE_ID, app id `YOUR_APP_STORE_ID`). Its
-source lives outside this repo. It talks to the hosted API and bills through
-RevenueCat, which is what `frontend/src/app/api/billing/revenuecat-webhook/`
-serves; App Store subscribers are blocked from Stripe checkout/portal by the
-"managed through the App Store" guard in the billing routes. The www references
-the app via `APP_STORE_ID`/`APP_STORE_URL` in `frontend/src/lib/site.ts`
-(Smart App Banner meta, JSON-LD `MobileApplication`, hero badge, footer link).
+The optional RevenueCat webhook serves mobile subscriptions for the operator's
+own app. Set `REVENUECAT_PRO_PRODUCT_IDS` and `REVENUECAT_SCALE_PRODUCT_IDS` to
+that app's catalog identifiers; there are no inherited product defaults.
+App Store subscribers use the mobile subscription flow rather than Stripe
+checkout or the Stripe portal. Configure optional listing links with
+`NEXT_PUBLIC_APP_STORE_ID`; no mobile listing is assumed by this repository.
 
 ## YouTube Downloads
 

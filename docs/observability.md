@@ -11,8 +11,9 @@ is the default for self-hosted installs.
 | Desktop (Electron) | analytics, session replay, exceptions | — |
 | iOS | analytics, crashes | — |
 
-Production uses the PostHog project **ContentSuite** (EU cloud, project id
-`YOUR_PROJECT_ID`) and the Axiom dataset **`contentsuite-prod`** (org `example-workspace`).
+Configure a PostHog project and Axiom dataset belonging to your deployment.
+Keep project identifiers, organization identifiers, and credentials in private
+configuration rather than source documentation.
 
 ## Following an error from PostHog to the logs
 
