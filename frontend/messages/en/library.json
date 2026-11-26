@@ -1,0 +1,103 @@
+{
+  "status": {
+    "completed": "Completed",
+    "processing": "Processing",
+    "queued": "Queued",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "loading": "Loading",
+  "loadingEllipsis": "Loading…",
+  "somethingWrong": "Something went wrong",
+  "tryAgain": "Try again",
+  "youtube": {
+    "aria": "YouTube import status",
+    "title": "YouTube imports · {label}",
+    "degraded": "Degraded",
+    "outage": "Outage",
+    "maintenance": "Maintenance",
+    "viewStatus": "View status page"
+  },
+  "card": {
+    "queued": "Queued",
+    "finding": "Finding the best moments…",
+    "needsAttention": "Needs attention",
+    "youtube": "YouTube",
+    "upload": "Upload",
+    "clips": "{count, plural, one {# clip} other {# clips}}",
+    "select": "Select {title}",
+    "deselect": "Deselect {title}",
+    "workflow": {
+      "series": "Series · {count, plural, one {# part} other {# parts}}",
+      "topic": "Topic · {count, plural, one {# moment} other {# moments}}",
+      "recap": "Recap",
+      "trailer": "Trailer"
+    },
+    "findingByWorkflow": {
+      "series": "Mapping the story…",
+      "topic": "Finding moments about your topic…",
+      "recap": "Picking the main points…",
+      "trailer": "Writing the trailer…"
+    }
+  },
+  "title": "Projects",
+  "summary": "{count, plural, one {# project} other {# projects}} · hover to preview, select to batch-manage",
+  "searchPlaceholder": "Search by title",
+  "searchLabel": "Search projects",
+  "new": "New",
+  "filterLabel": "Filter projects",
+  "filters": {
+    "all": "All",
+    "ready": "Ready",
+    "active": "In progress",
+    "attention": "Needs attention"
+  },
+  "sortLabel": "Sort projects",
+  "sort": {
+    "newest": "Newest",
+    "video": "By video"
+  },
+  "selectAllGenerations": "Select all projects",
+  "selectedOf": "{selected} of {total} selected",
+  "selectAll": "Select all",
+  "selected": "selected",
+  "signInTitle": "Sign In Required",
+  "signInBody": "You need to be signed in to view your projects.",
+  "signIn": "Sign In",
+  "loadError": "Failed to load tasks",
+  "refreshError": "The batch action finished, but the list could not be refreshed.",
+  "cancel": {
+    "empty": "No active projects in selection to cancel.",
+    "fallback": "Failed to cancel project",
+    "success": "{count, plural, one {# project cancelled.} other {# projects cancelled.}}",
+    "partial": "{success} cancelled, {failed} failed. {error}",
+    "action": "Cancel",
+    "tooltip": "Cancel {count, plural, one {# active project} other {# active projects}}"
+  },
+  "retry": {
+    "empty": "No failed or cancelled projects in selection to retry.",
+    "fallback": "Failed to queue project retry",
+    "success": "{count, plural, one {# project queued for retry.} other {# projects queued for retry.}}",
+    "partial": "{success} queued for retry, {failed} failed. {error}",
+    "action": "Retry project",
+    "tooltip": "Retry {count, plural, one {# failed/cancelled project} other {# failed/cancelled projects}}"
+  },
+  "delete": {
+    "empty": "Select at least one project to delete.",
+    "fallback": "Failed to delete project",
+    "success": "{count, plural, one {# project deleted.} other {# projects deleted.}}",
+    "partial": "{success} deleted, {failed} failed. {error}",
+    "action": "Delete",
+    "tooltip": "Delete {count, plural, one {# project} other {# projects}}",
+    "title": "{count, plural, one {Delete # project?} other {Delete # projects?}}",
+    "description": "{count, plural, one {This will permanently remove this project and all associated clips. This cannot be undone.} other {This will permanently remove these projects and all associated clips. This cannot be undone.}}",
+    "pending": "Deleting..."
+  },
+  "clearSelection": "Clear selection",
+  "cancelDialog": "Cancel",
+  "emptyTitle": "No projects yet",
+  "emptyBody": "Paste a YouTube, Twitch, or Kick link or upload a video and your clips will land here.",
+  "create": "Create New Project",
+  "noQuery": "Nothing matches “{query}”.",
+  "noFilter": "Nothing matches this filter."
+}
