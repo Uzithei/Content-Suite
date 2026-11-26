@@ -68,6 +68,10 @@ keep the call stack. Clips without a two-shot (single talking heads, slides,
 sports) keep the policy above. Diarized speaker cuts are not used in an
 interview clip: both people stay on screen while the camera shows both.
 
+Detected context risks take priority over inset stacking. Crop-safe shots retain
+reaction layouts and their higher-detail face pass; missing context evidence
+retains the existing reaction fallback.
+
 ## Reproduce the video checks
 
 With backend dependencies installed and `ffmpeg`/`ffprobe` on `PATH`, run from
@@ -86,8 +90,7 @@ file pages carry attribution and license details. Videos are not committed.
 
 Five controlled variants exercise desktop/sports webcam overlays, portrait
 footage, camera movement and presenter → desktop → sports → presenter cuts.
-Local inputs can be added without persisting signed URLs. The supplied 28.1s
-court clip was also analyzed, rendered and visually reviewed.
+Local inputs can be added without persisting signed URLs.
 
 Artifacts go to ignored `temp/framing-validation/`:
 
@@ -108,34 +111,3 @@ distributed motion, similar-color edits, missed detections, decoder failure,
 and scene boundaries. Real FFmpeg regression tests check source-edge retention,
 audio, layout switches and immediate crop resets. A mobile Playwright test
 checks selection and submission of `vertical_fit`.
-
-## Validation run — 2026-10-23
-
-All 15 cases (nine downloaded sources, five controlled variants and the supplied
-clip) were rendered, fully decoded and visually reviewed. All 12 automatically
-labeled layout checks passed. The supplied clip remained full-frame throughout;
-the previous face-presence policy would have cropped it throughout. Basketball
-practice changed from 22% to 100% full-frame, while the presenter and simulated
-camera-pan presenter remained cropped. The mixed sequence selected crop → fit
-→ fit → crop at the expected shot boundaries.
-
-- Backend: 1,029 unit/integration tests passed in Linux with isolated PostgreSQL
-  and Redis. Existing configured coverage gates passed (89.36%). The optional
-  Whisper/Torch transcription runtime was not installed in this test container.
-- Frontend: 396 tests passed; lint and TypeScript checks passed.
-- Browser workflows: 33 passed, including the mobile framing selection and
-  submitted payload. One existing settings font-selector keyboard-focus test
-  failed (`font info stays open in a real selector and preserves the selected
-  font`). No font-selector implementation was changed for this feature.
-- Native Windows: all 40 focused context/render regression cases passed with
-  local OpenCV, FFmpeg and ffprobe.
-
-These results do not exercise paid transcription/LLM providers or measure
-semantic accuracy beyond this corpus.
-
-When integrating reaction layouts, detected context risks take priority over
-inset stacking. Crop-safe shots retain reaction layouts and their higher-detail
-face pass; missing context evidence retains the existing reaction fallback.
-
-After rebasing onto the reaction/speaker-layout changes on main, all 944 backend
-unit tests passed. The focused context/reaction/render suite passed all 55 tests.

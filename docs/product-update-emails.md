@@ -48,8 +48,3 @@ rather than treating the link as invalid. Deleted users cannot be targeted.
 Account verification, password resets, security notices, subscription/billing,
 and clip-completion email paths are unchanged. This preference does not cancel
 a subscription or change clip-completion notification settings.
-
-## Browser verification
-
-The confirmation and success states were checked against a disposable local
-PostgreSQL database, using a test recipient and no email delivery.
