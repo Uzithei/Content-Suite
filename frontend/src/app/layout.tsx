@@ -15,6 +15,7 @@ import { PostHogIdentity } from "@/components/posthog-identity";
 import { ThemeProvider } from "@/components/theme-provider";
 import { intlLocale } from "@/i18n/config";
 import { SITE_NAME, getSiteUrl } from "@/lib/site";
+import { tillyAnalyticsConfig } from "@/lib/optional-analytics";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,7 +38,10 @@ const dataFastDomain = process.env.NEXT_PUBLIC_DATAFAST_DOMAIN;
 const shouldTrackLocalhost = process.env.NEXT_PUBLIC_DATAFAST_ALLOW_LOCALHOST === "true";
 const isDataFastEnabled = Boolean(dataFastWebsiteId && dataFastDomain);
 // Tilly analytics runs next to DataFast; it only uses its own cookies and window.tilly.
-const tillyWebsiteId = process.env.NEXT_PUBLIC_TILLY_WEBSITE_ID;
+const tilly = tillyAnalyticsConfig(
+  process.env.NEXT_PUBLIC_TILLY_WEBSITE_ID,
+  process.env.NEXT_PUBLIC_TILLY_SCRIPT_URL,
+);
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("metadata");
@@ -113,7 +117,7 @@ export default async function RootLayout({
             />
           </>
         ) : null}
-        {!localWorkspace && tillyWebsiteId ? (
+        {!localWorkspace && tilly ? (
           <>
             <Script id="tilly-queue" strategy="beforeInteractive">
               {`window.tilly = window.tilly || function() {
@@ -124,8 +128,8 @@ export default async function RootLayout({
             <Script
               id="tilly-script"
               strategy="afterInteractive"
-              src="https://tilly.example.com/js/script.js"
-              data-website-id={tillyWebsiteId}
+              src={tilly.scriptUrl}
+              data-website-id={tilly.websiteId}
               data-allow-localhost={shouldTrackLocalhost ? "true" : undefined}
             />
           </>

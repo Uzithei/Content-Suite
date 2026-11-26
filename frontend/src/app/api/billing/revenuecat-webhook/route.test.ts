@@ -23,6 +23,8 @@ describe("/api/billing/revenuecat-webhook", () => {
     process.env = {
       ...env,
       REVENUECAT_WEBHOOK_AUTH_HEADER: "rc_secret",
+      REVENUECAT_PRO_PRODUCT_IDS: "com.example.contentsuite.pro.monthly,com.example.contentsuite.pro.annual",
+      REVENUECAT_SCALE_PRODUCT_IDS: "com.example.contentsuite.scale.monthly,com.example.contentsuite.scale.annual",
     };
     vi.mocked(fetchBackend).mockResolvedValue(new Response("{}", { status: 200 }));
   });
@@ -289,7 +291,10 @@ describe("/api/billing/revenuecat-webhook analytics", () => {
     vi.resetAllMocks();
     vi.mocked(getPostHogServer).mockReturnValue({ capture } as never);
     vi.mocked(fetchBackend).mockResolvedValue(new Response("{}", { status: 200 }));
-    process.env = { ...env, REVENUECAT_WEBHOOK_AUTH_HEADER: "rc_secret" };
+    process.env = { ...env, REVENUECAT_WEBHOOK_AUTH_HEADER: "rc_secret",
+      REVENUECAT_PRO_PRODUCT_IDS: "com.example.contentsuite.pro.monthly,com.example.contentsuite.pro.annual",
+      REVENUECAT_SCALE_PRODUCT_IDS: "com.example.contentsuite.scale.monthly,com.example.contentsuite.scale.annual",
+    };
   });
 
   afterAll(() => {
@@ -342,6 +347,18 @@ describe("/api/billing/revenuecat-webhook analytics", () => {
     } as never);
     return { update };
   }
+
+  it("does not grant a plan when product mappings are unconfigured", async () => {
+    delete process.env.REVENUECAT_PRO_PRODUCT_IDS;
+    delete process.env.REVENUECAT_SCALE_PRODUCT_IDS;
+    const { update } = mockPrisma();
+
+    const response = await deliver({});
+
+    expect(response.status).toBe(200);
+    expect(update).not.toHaveBeenCalled();
+    expect(capture).not.toHaveBeenCalled();
+  });
 
   it("sends subscription_started once per App Store purchase", async () => {
     mockPrisma();

@@ -4,6 +4,10 @@ What changed in ContentSuite for people using the product. Newest dates are firs
 
 Add a line here when a pull request changes something a user can see. Use **New**, **Improved**, **Fixed**, or **Under the hood**, describe the change in plain language, and link the pull request. Skip internal-only work, or fold it into one **Under the hood** line. Do not include customer names, email addresses, user IDs, or anything else private.
 
+## 2026-11-27
+
+- **Fixed:** Optional analytics and mobile subscription mappings now require deployment-specific settings, with no inherited analytics destination or mobile product defaults. ([Setup information](/about))
+
 ## 2026-11-26
 
 - **Under the hood:** About includes the required source attribution and links. ([Source credits](/about#source-credits))

@@ -30,10 +30,6 @@ type RevenueCatEvent = {
   event_timestamp_ms?: number | string | null;
 };
 
-const DEFAULT_PRODUCT_IDS: Record<BillingPlan, string[]> = {
-  pro: ["com.example.contentsuite.pro.monthly", "com.example.contentsuite.pro.annual"],
-  scale: ["com.example.contentsuite.scale.monthly", "com.example.contentsuite.scale.annual"],
-};
 // PRODUCT_CHANGE is intentionally excluded: it announces a pending plan switch
 // (App Store downgrades apply at the next renewal), and the effective change
 // arrives as a RENEWAL/INITIAL_PURCHASE carrying the new product_id.
@@ -60,14 +56,8 @@ function getProductPlan(productId: string | null | undefined): BillingPlan | nul
   }
 
   const productIds: Record<BillingPlan, string[]> = {
-    pro: [
-      ...DEFAULT_PRODUCT_IDS.pro,
-      ...parseProductIds(process.env.REVENUECAT_PRO_PRODUCT_IDS),
-    ],
-    scale: [
-      ...DEFAULT_PRODUCT_IDS.scale,
-      ...parseProductIds(process.env.REVENUECAT_SCALE_PRODUCT_IDS),
-    ],
+    pro: parseProductIds(process.env.REVENUECAT_PRO_PRODUCT_IDS),
+    scale: parseProductIds(process.env.REVENUECAT_SCALE_PRODUCT_IDS),
   };
 
   if (productIds.pro.includes(productId)) {

@@ -112,6 +112,13 @@ ContentSuite can send pageviews and custom product events to DataFast from the `
 | `NEXT_PUBLIC_DATAFAST_DOMAIN` | unset | Root domain tracked by DataFast, for example `contentsuite.com` |
 | `NEXT_PUBLIC_DATAFAST_ALLOW_LOCALHOST` | `false` | Enables local tracking on `localhost` when explicitly set to `true` |
 
+### Tilly analytics
+
+Tilly stays disabled unless both `NEXT_PUBLIC_TILLY_WEBSITE_ID` and
+`NEXT_PUBLIC_TILLY_SCRIPT_URL` are configured. Use the script URL of your own
+analytics deployment. These public settings are included at frontend build
+time; rebuild after changing them. Local-workspace mode does not load Tilly.
+
 ### DataFast behavior
 
 - Tracking stays disabled unless both `NEXT_PUBLIC_DATAFAST_WEBSITE_ID` and `NEXT_PUBLIC_DATAFAST_DOMAIN` are set.
@@ -673,3 +680,11 @@ and network transfer are billed separately.
 The publishing and scheduling form drafts editable captions with `claude-haiku-5-5`.
 This requires `ANTHROPIC_API_KEY`, independently of the clip-selection `LLM`.
 Drafting failures keep the caption editable and posting available. No migration is required.
+
+## Mobile subscription product mappings
+
+When enabling the RevenueCat webhook, set `REVENUECAT_PRO_PRODUCT_IDS` and
+`REVENUECAT_SCALE_PRODUCT_IDS` to comma-separated product identifiers from your
+own mobile app catalog. Products have no built-in mapping. An unmapped purchase
+is acknowledged without granting a plan, so configure and verify the mappings
+before accepting mobile purchases.
