@@ -1,0 +1,23 @@
+# ContentSuite
+
+> ContentSuite is a creator workspace, starting with gameplay highlights and short-form video.
+
+Upload a recording, find highlights, review and edit clips, and download videos ready to post. Gaming highlights can use visual action, spoken reactions, or both when the configured workflow and local model support them. Detection quality depends on the source footage and models; the product does not guarantee attention or earnings.
+
+## Product routes
+
+- [Home](/): Product overview or the signed-in creation workspace.
+- [Gaming](/gaming): Gameplay-focused entry point.
+- [Projects](/list): Existing video projects, processing status, and results.
+- [Settings](/settings): Workspace settings.
+- [Changelog](/changelog): Product changes.
+
+## Deployment
+
+This rebrand is developed and validated locally. contentsuite.com is the intended public domain; production ownership and deployment are not established by this repository. Runtime URLs are configurable. Downloading clips does not require connecting a social account.
+
+## Source and attribution
+
+## Product and deployment
+
+ContentSuite is a commercial creator workspace. Deployment and access rights follow the applicable ContentSuite agreement. Configure your own service endpoints and support contacts. Project attribution is recorded in the repository README.
