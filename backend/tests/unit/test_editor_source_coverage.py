@@ -1,9 +1,7 @@
 """The studio never opens a clip on a source that lacks part of its footage.
 
-Regression for a production incident: four editor preparations of one task
-started within seconds. They shared one ``youtube-work`` file, so the fourth
-clip (310.46-346.88s, 36.4s) was prepared from the first clip's timeline
-(255.36-319.5s padded) and silently clamped to 9s.
+Concurrent editor preparations must not share a source work directory or open
+a clip on another clip's truncated timeline. Identifiers below are synthetic.
 """
 
 from contextlib import asynccontextmanager
