@@ -73,8 +73,6 @@ Project documents and channel presets live in PostgreSQL. Recording URLs refer t
 
 With `LOCAL_WORKSPACE=true`, creation validates local Whisper, Ollama, and direct yt-dlp settings. Gameplay processing, local project-copy drafting, and local editor planning share a process-safe inference lease. Installed model metadata is checked before sending transcript content through local project tools; cloud models and hosted fallback are rejected. Ollama post-copy generation also works when selected as the configured LLM outside local-workspace mode.
 
-The implementation roadmap and outstanding work are tracked in [the creator suite plan](creator-suite-plan.md).
-
 ## Check local readiness
 
 **Settings → Local workspace health** checks the worker heartbeat, FFmpeg caption support, cached Whisper weights, and each configured local Ollama model. It also shows free disk space and storage by category without loading model weights. **Remove expired packages and backups** removes generated publishing ZIP/JPEG files and completed workspace backup ZIPs older than seven days. Downloaded copies, source recordings, clips, restored project media, and editor sessions are retained.

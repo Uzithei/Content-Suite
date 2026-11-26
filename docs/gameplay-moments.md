@@ -18,15 +18,15 @@ With local Whisper, a focused request also re-transcribes a short audio window a
 
 With both off, generation uses the existing highlights pipeline. Changing to another workflow drops these highlights-only options. Detector selections persist with the normal create settings and task options. The focus timestamp stays with its task but is not saved as a default for unrelated videos. No database migration is required.
 
-**Opening hook** defaults to **No header** for gameplay moments: the descriptive clip title stays in the library and speech captions remain visible. **Brief teaser** lets the same local model suggest a separate, grounded opening line of at most six words and 48 characters. A clear opening can still return no teaser. Overlong suggestions are omitted rather than truncated. The hook fades away after three seconds; edit its text, position, or timing, or remove it, in the studio. Generation and editor export use the same smaller title scale and lighter outline, without changing spoken-caption styling. See the [public Shorts research](./gaming-reel-design-research.md) for examples and the limits of those comparisons.
+**Opening hook** defaults to **No header** for gameplay moments: the descriptive clip title stays in the library and speech captions remain visible. **Brief teaser** lets the same local model suggest a separate, grounded opening line of at most six words and 48 characters. A clear opening can still return no teaser. Overlong suggestions are omitted rather than truncated. The hook fades away after three seconds; edit its text, position, or timing, or remove it, in the studio. Generation and editor export use the same smaller title scale and lighter outline, without changing spoken-caption styling.
 
 The spoken pipeline does not yet classify raw audio events. It can miss wordless laughter, screams, and reactions that ASR omits. Loudness is not treated as proof of laughter. The visual pipeline samples candidate regions rather than inspecting every event; sparse frame sampling can miss short actions or misunderstand transitions. Review the resulting clips before publishing.
 
 ## Local setup
 
-This feature uses the existing local Whisper implementation and Ollama. MLX transcription remains a follow-up from the [pipeline audit](./local-pipeline-plan.md); setting `TRANSCRIPTION_PROVIDER=mlx_whisper` is not supported.
+This feature uses the existing local Whisper implementation and Ollama. Setting `TRANSCRIPTION_PROVIDER=mlx_whisper` is not supported.
 
-Recommended initial model: `qwen3.5:9b-q4_K_M` for both speech interpretation and image judgement. Its roughly 6.6 GB download is not its full runtime memory use. A 4B variant is the lower-memory alternative. See [model research](./local-model-research.md). Ollama weights must be installed beforehand; Whisper downloads its configured weights on first use.
+Recommended initial model: `qwen3.5:9b-q4_K_M` for both speech interpretation and image judgement. Its roughly 6.6 GB download is not its full runtime memory use. A 4B variant is the lower-memory alternative. Ollama weights must be installed beforehand; Whisper downloads its configured weights on first use.
 
 For a native macOS backend, configure the API and video worker consistently:
 

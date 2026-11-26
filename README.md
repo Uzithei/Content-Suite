@@ -33,7 +33,7 @@ The recording shows a synthetic project title being entered and the theme changi
 
 Channel presets retain caption choices, glossary corrections, and thumbnail styles. Spoken language and writing language are separate settings. Publishing plans and results entry work locally; connected-platform features are optional integrations.
 
-See the [creator project guide](docs/creator-projects.md) for the complete workflow and [design notes](docs/contentsuite.md) for the current interface and validation record.
+See the [creator project guide](docs/creator-projects.md) for the complete workflow and the [clip studio guide](docs/editor.md) for editing and exports.
 
 ## Run locally
 
@@ -76,9 +76,7 @@ make check
 make test
 ```
 
-Browser workflows have separate commands documented in the development guide. Prior validation results are recorded in the design and implementation notes; they do not replace checks against a new release.
-
-
+Browser workflows have separate commands documented in the development guide. Run the relevant checks against the revision you intend to release.
 
 ## Source credits
 

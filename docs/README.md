@@ -1,107 +1,48 @@
-# ContentSuite Documentation
+# ContentSuite documentation
 
-This directory is the documentation hub for ContentSuite. Start with the [creator project guide](creator-projects.md) for the recording-to-publication workflow. The [upgrade guide](project-independence.md) covers deployment identity and migration for existing installations.
+Start with [Setup](setup.md) to run the app, then follow [Creator projects](creator-projects.md) for the recording-to-publication workflow. For the no-login workspace with Whisper and Ollama, use [Local gameplay moments](gameplay-moments.md#no-login-local-workspace).
 
-If you are new to the project, start here:
+## Using the workspace
 
-1. Read [Setup](./setup.md) to get the app running.
-2. Review [Configuration](./configuration.md) to understand environment variables and operating modes.
-3. Use [App Guide](./app-guide.md) to learn the user-facing parts of the product.
-4. Use [Architecture](./architecture.md) to understand how the system works end to end.
-5. Use [Troubleshooting](./troubleshooting.md) when something goes wrong.
+- [App guide](app-guide.md): navigation, accounts, generations, and settings.
+- [Creator projects](creator-projects.md): recordings, reviewed moments, assemblies, thumbnails, publishing packages, results, and backups.
+- [Clip studio](editor.md): timeline editing, captions, drafts, and exports.
+- [Local gameplay moments](gameplay-moments.md): detectors, timestamp requests, local models, and workspace setup.
+- [Workflows](workflows.md): highlights, series, topics, recaps, and trailers.
+- [Automatic framing](automatic-framing.md): crop decisions, full-frame output, and layout checks.
+- [Troubleshooting](troubleshooting.md): startup, processing, authentication, storage, and provider issues.
 
-## Documentation Map
+## Development
 
-- [Creator projects](./creator-projects.md) — recordings, reviewed moments, gaming edits, assembly, thumbnails, publishing packages, results, and portable backups.
+- [Architecture](architecture.md): services, queues, processing, and data storage.
+- [Development](development.md): installation, commands, code organization, and testing.
+- [API reference](api-reference.md): authentication, endpoints, and streaming.
+- [Local workflow testing](testing-local.md): isolated services and end-to-end processing checks.
+- [Workflow evaluation](workflows-eval.md): fixtures, planning metrics, and quality review.
+- [Git workflow](git-workflow.md): local hooks, branches, commits, and reviews.
+- [Feature tours](feature-tours.md): adding contextual product guidance.
+- [Contributing](../CONTRIBUTING.md): contribution and verification requirements.
 
-- [Setup](./setup.md)
-  - Docker-first installation
-  - Local development commands
-  - First-run checklist
-  - Production-minded setup notes
-- [Video workers on other machines](./render-worker.md)
-- [Autoscaling render workers](./autoscaling.md)
-  - What is shared (PostgreSQL, Redis, the bucket) and what is local scratch
-  - Worker-only Compose file and checks
-- [Configuration](./configuration.md)
-  - Required API keys
-  - DataFast analytics settings
-  - Processing modes
-  - Auth and monetization settings
-  - YouTube auth rotation settings
-  - Twitch and Kick import providers
-  - Feedback and email configuration
-- [Feedback inbox](./feedback.md)
-  - Stored submissions and admin triage
-  - Webhook outbox, retries, SSRF rules, signed JSON payload
-  - Rollout from the Discord environment variables
-- [App Guide](./app-guide.md)
-  - Main screens and routes
-  - Core user workflows
-  - Admin features
-  - Hosted versus self-host differences
-- [Architecture](./architecture.md)
-  - Frontend, backend, worker, Redis, PostgreSQL
-  - Queue and SSE progress flow
-  - Video processing pipeline
-  - Database model overview
-- [API Reference](./api-reference.md)
-  - Frontend proxy routes
-  - Backend endpoints
-  - Admin and billing endpoints
-  - Notes on auth and streaming
-- [Development](./development.md)
-  - Repository layout
-  - Commands for each app
-  - Common workflows
-  - Where to modify major features
-- [Local pipeline plan for Apple Silicon](./local-pipeline-plan.md)
-  - Repository audit, local model choices, and a staged plan for 16 GB systems
-  - [Primary-source model research](./local-model-research.md)
-- [Local gameplay moment detection](./gameplay-moments.md)
-  - Spoken and visual detectors, acceptance controls, setup, and limitations
-- [Troubleshooting](./troubleshooting.md)
-  - Startup failures
-  - Stuck tasks
-  - Auth, fonts, billing, and YouTube issues
-  - Performance and recovery guidance
+## Deployment and operations
 
-## What ContentSuite Is
+- [Setup](setup.md): Docker installation and first-run checks.
+- [Configuration](configuration.md): operating modes, environment variables, and optional integrations.
+- [Deployment and upgrades](project-independence.md): service identity, existing data, and coordinated upgrades.
+- [Serving rollout](../deploy/serving/README.md): staging, readiness, switching, and draining releases.
+- [Media storage](media-storage.md): local files, object storage, replication, and retention.
+- [Remote render workers](render-worker.md) and [autoscaling](autoscaling.md): worker configuration and shared state.
+- [Dependency security](security-updates.md): locked dependencies, image scans, and release checks.
+- [Observability](observability.md) and [production monitoring](production-monitoring.md): optional telemetry and operator health checks.
+- [YouTube downloads](youtube-download.md) and [stream bandwidth](stream-bandwidth.md): import configuration, recovery, and transfer limits.
 
-ContentSuite is a local-first creator workspace connecting reusable recordings, reviewed moments, clip editing, highlight assembly, thumbnails, publishing plans, results, and portable backups. Its inherited video pipeline handles transcription, clip selection, framing, captions, and rendering. The [source license](../LICENSE) continues to govern inherited material.
+## Optional integrations
 
-The current repository snapshot includes:
+- [MCP client](../mcp/README.md) and [MCP OAuth](mcp-oauth.md): connecting assistant clients.
+- [OpenRouter analysis](openrouter-analysis.md): hosted model routing and fallback behavior.
+- [Feedback inbox](feedback.md): submissions, administrative triage, and webhook delivery.
+- [Cancellation reviews](cancellation-reviews.md): configured billing-review processing.
+- [Product-update emails](product-update-emails.md): preferences, signed unsubscribe links, and delivery requirements.
 
-- `frontend/`: the main Next.js application
-- `backend/`: the FastAPI API and ARQ worker code
-- Root-level infrastructure files such as `docker-compose.yml`, `init.sql`, `.env.example`, and `start.sh`
+## Project references
 
-## Recommended Reading Paths
-
-For operators:
-
-1. [Setup](./setup.md)
-2. [Configuration](./configuration.md)
-3. [Troubleshooting](./troubleshooting.md)
-
-For developers:
-
-1. [Development](./development.md)
-2. [Architecture](./architecture.md)
-3. [API Reference](./api-reference.md)
-
-For product and support:
-
-1. [App Guide](./app-guide.md)
-2. [Troubleshooting](./troubleshooting.md)
-
-## Existing Documentation Outside `docs/`
-
-This new docs tree replaces the need to hunt across several markdown files, but these older documents still contain useful context:
-
-- [`README.md`](../README.md)
-- [`QUICKSTART.md`](../QUICKSTART.md)
-- [`CLAUDE.md`](../CLAUDE.md)
-- [`backend/REFACTORING_GUIDE.md`](../backend/REFACTORING_GUIDE.md)
-
-- [ContentSuite design and validation](contentsuite.md) — brand, gaming workflow, and compatibility notes.
+The [project README](../README.md) introduces ContentSuite and contains source attribution. The [quick start](../QUICKSTART.md) provides a Docker walkthrough. Keep the [source license](../LICENSE) and bundled third-party notices with distributions.
