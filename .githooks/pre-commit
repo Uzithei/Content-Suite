@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+branch=$(git symbolic-ref --quiet --short HEAD || true)
+case "$branch" in
+  main|master)
+    echo "Create a feature branch before committing (git switch -c codex/short-description)." >&2
+    exit 1
+    ;;
+esac
+
+# Check only the staged patch; leave unrelated work untouched.
+git diff --cached --check
